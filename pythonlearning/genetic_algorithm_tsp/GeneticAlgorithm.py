@@ -22,7 +22,7 @@ def initialization(data, pop_size):
 
 
 def selection(population):  
-    ticket_1, ticket_2, ticket_3, ticket_4 = random.sample(range(0,199), 4) 
+    ticket_1, ticket_2, ticket_3, ticket_4 = random.sample(range(len(population)), 4)
 
     candidate_1 = population[ticket_1]
     candidate_2 = population[ticket_2]
@@ -42,13 +42,11 @@ def selection(population):
 
 
 def crossover_mix(p_1, p_2):
-    one_point = random.randint(2, 14)
+    # cut point scales with tour length (chromosome = start + cities + start)
+    one_point = random.randint(2, len(p_1.chromosome) - 2)
 
     child_1 = p_1.chromosome[1:one_point]
     child_2 = p_2.chromosome[1:one_point]
-
-    set_1 = set(child_1)
-    set_2 = set(child_2)
 
     child_1_remain = [item for item in p_2.chromosome[1:-1] if item not in child_1]
     child_2_remain = [item for item in p_1.chromosome[1:-1] if item not in child_2]
