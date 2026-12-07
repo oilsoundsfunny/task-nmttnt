@@ -50,10 +50,7 @@ def draw_path(solution, out_file):
 
     fig, ax = plt.subplots()
     plt.scatter(x_list, y_list)
-
-    ax.plot(x_list, y_list, '--', lw=2, color='black', ms=10)
-    ax.set_xlim(0, 300)
-    ax.set_ylim(0, 300)
+    ax.plot(x_list, y_list, '--', lw=1, color='black', ms=10)
 
     plt.savefig(out_file)  # save before show(), otherwise the saved image is blank
     plt.show()
