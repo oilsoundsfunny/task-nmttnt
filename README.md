@@ -1,10 +1,4 @@
-# <div align="center"> task stuff </div>
-
-## genetic_algorithm_knapsack:
-
-- runtime: 761.84ms
-
-![](pythonlearning/genetic_algorithm_knapsack/values.png)
+# <div align="center">task</div>
 
 ## genetic_algorithm_tsp:
 
